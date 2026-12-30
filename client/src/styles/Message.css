@@ -1,32 +1,7 @@
-﻿/* Message.css */
-
-.message-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.message-title {
-  font-weight: var(--font-weight-bold);
-  font-size: 20px;
-  color: var(--title-msg);
-}
-
-.message-content {
-  font-size: 16px;
-  color: var(--content-msg);
-}
-
-.message-meta {
-  font-size: 13px;
-  color: var(--minor-content-msg);
-}
-
-.reply-toggle {
-  align-self: flex-start;
-  margin-top: var(--space-2);
-}
-
-.reply-toggle-text {
-  margin-left: 6px;
-}
+.message-card { padding: 22px 24px 12px; border-radius: var(--radius-md); background: var(--color-surface); }
+.message-card > header, .reply > header { display: flex; align-items: center; gap: 12px; }
+.message-card time, .reply time { padding-top: 3px; font-size: 15px; color: var(--color-muted-text); }
+.message-card h2 { margin: 14px 0 6px; }
+.message-content { max-width: 68ch; overflow-wrap: anywhere; white-space: pre-line; }
+.message-card > .ui-button { margin: 8px 0 0 -16px; }
+.reply-toggle[aria-expanded="true"] { color: var(--color-text); }

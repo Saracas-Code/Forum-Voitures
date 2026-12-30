@@ -1,17 +1,13 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useState } from "react";
-import { FiEye, FiEyeOff } from "react-icons/fi";
 import axios from 'axios'
 
-import "../styles/forms.css"
+import AuthPage from "./AuthPage";
 import Button from "./ui/Button";
-import Card from "./ui/Card";
+import PasswordInput from "./ui/PasswordInput";
 import TextInput from "./ui/TextInput";
 
 const Enregistrement = () => {
-
-    const [showPassword, setShowPassword] = useState(false);
-    const [showRetapez, setShowRetapez] = useState(false);
 
     // States pour les inputs et le message d'erreur
     const [prenom, setPrenom] = useState("");
@@ -39,12 +35,11 @@ const Enregistrement = () => {
     
         if (password !== retapez) {
             console.warn("[ENREGISTREMENT] Mot de passe non confirme");
-            setError("La password n'est pas la meme");
+            setError("Les mots de passe ne sont pas identiques");
             setSuccess("");
             return;
         }
     
-        setSuccess("Inscription reussie! En attente de validation administrative");
         setError("");
     
         // REQUEST AU SERVEUR POUR AJOUTER L'UTILISATEUR 
@@ -73,113 +68,34 @@ const Enregistrement = () => {
                 setError(error.response?.data?.message || "Erreur lors de l'inscription");
             });
     };
-    
 
-    const handleReset = () => {
-        setPrenom("");
-        setNom("");
-        setLogin("");
-        setEmail("");
-        setPassword("");
-        setRetapez("");
-        setError("");
-        setSuccess("");
-    };
+    const feux = error ? "warning" : success || password ? "phares" : login ? "veilleuses" : "eteints";
+
+    if (success) {
+        return (
+            <AuthPage login={login} feux={feux} title="C’est envoyé">
+                <p className="auth-message" role="status">Un administrateur doit valider votre compte avant votre première connexion.</p>
+                <Link className="ui-button ui-button--primary ui-button--md" to="/login">Retour à la connexion</Link>
+            </AuthPage>
+        );
+    }
 
     return (
-        <div className="auth-page">
-            <Card className="auth-card">
-                <h1>Enregistrement</h1>
-                <form className="auth-form auth-form--two" onSubmit={handleSubmit} onReset={handleReset}>
-                    <TextInput
-                        id="chp_prenom"
-                        label="Prenom"
-                        placeholder="Name..."
-                        value={prenom}
-                        onChange={(e) => setPrenom(e.target.value)}
-                    />
-                    <TextInput
-                        id="chp_nom"
-                        label="Nom"
-                        placeholder="Surname..."
-                        value={nom}
-                        onChange={(e) => setNom(e.target.value)}
-                    />
-
-                    <TextInput
-                        id="chp_login"
-                        label="Login (Username)"
-                        placeholder="Login..."
-                        value={login}
-                        onChange={(e) => setLogin(e.target.value)}
-                        className="form-span-full"
-                    />
-
-                    <TextInput
-                        id="chp_email"
-                        label="Email"
-                        placeholder="Email..."
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="form-span-full"
-                    />
-
-                    <TextInput
-                        id="chp_password"
-                        label="Mot de passe"
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Password..."
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        rightSlot={
-                            <button
-                                type="button"
-                                className="ui-icon-button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                title={showPassword ? "Cacher le mot de passe" : "Afficher le mot de passe"}
-                                aria-label={showPassword ? "Cacher le mot de passe" : "Afficher le mot de passe"}
-                            >
-                                {showPassword ? <FiEyeOff /> : <FiEye />}
-                            </button>
-                        }
-                        className="form-span-full"
-                    />
-
-                    <TextInput
-                        id="chp_retapez"
-                        label="Retapez le mot de passe"
-                        type={showRetapez ? "text" : "password"}
-                        placeholder="Repeat password..."
-                        value={retapez}
-                        onChange={(e) => setRetapez(e.target.value)}
-                        error={error}
-                        rightSlot={
-                            <button
-                                type="button"
-                                className="ui-icon-button"
-                                onClick={() => setShowRetapez(!showRetapez)}
-                                title={showRetapez ? "Cacher le mot de passe" : "Afficher le mot de passe"}
-                                aria-label={showRetapez ? "Cacher le mot de passe" : "Afficher le mot de passe"}
-                            >
-                                {showRetapez ? <FiEyeOff /> : <FiEye />}
-                            </button>
-                        }
-                        className="form-span-full"
-                    />
-
-                    <div className="form-actions">
-                        <Button type="reset" variant="secondary">Annuler</Button>
-                        <Button type="submit" variant="primary">S'inscrire</Button>
-                    </div>
-
-                    {success && <p className="ui-success form-message">{success}</p>}
-                </form>
-                <div className="auth-footer">
-                    <span>Vous avez deja une compte?</span>
-                    <Link to="/login">Connexion</Link>
-                </div>
-            </Card>
-        </div>
+        <AuthPage login={login} feux={feux} title="Rejoignez le forum">
+            <form className="auth-form auth-form--two" onSubmit={handleSubmit} onChange={() => setError("")}>
+                <TextInput id="chp_prenom" label="Prénom" autoComplete="given-name" value={prenom} onChange={(e) => setPrenom(e.target.value)} />
+                <TextInput id="chp_nom" label="Nom" autoComplete="family-name" value={nom} onChange={(e) => setNom(e.target.value)} />
+                <TextInput id="chp_login" label="Login" autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} />
+                <TextInput id="chp_email" label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <PasswordInput id="chp_password" label="Mot de passe" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                <PasswordInput id="chp_retapez" label="Confirmation" autoComplete="new-password" value={retapez} onChange={(e) => setRetapez(e.target.value)} />
+                {error && <p className="ui-error form-span-full" role="alert">{error}</p>}
+                <Button type="submit" className="form-span-full">S’inscrire</Button>
+            </form>
+            <p className="auth-footer">
+                Déjà un compte ? <Link to="/login">Se connecter</Link>
+            </p>
+        </AuthPage>
     );
 };
 

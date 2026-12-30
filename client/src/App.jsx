@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import PagePrincipale from "./components/PagePrincipale";
 import Login from "./components/Login";
 import Enregistrement from "./components/Enregistrement";
-import Profile from "./components/Profile"
+
 import './App.css';
 import axios from "axios";
 import { useState, useEffect } from "react";

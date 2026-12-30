@@ -1,0 +1,26 @@
+.scene { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, #29303b, #0f1216 62%, #090b0d); }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scene text { font-family: var(--font-family); font-weight: 800; letter-spacing: 0.06em; fill: #101317; }
+.scene .route { fill: #14171b; }
+.scene .ligne { fill: #c9ced6; opacity: 0.35; }
+.scene .optique { fill: #0a0c0f; stroke: #56616f; stroke-width: 2; }
+.scene .led, .scene .clignotant { fill: none; stroke: #434c59; stroke-width: 6; stroke-linecap: round; transition: stroke 0.25s; }
+.scene .clignotant { stroke-width: 4; stroke: #3b2a18; }
+.faisceaux, .warnings { opacity: 0; mix-blend-mode: screen; transition: opacity 0.25s; }
+
+.faisceaux path { filter: blur(9px); }
+
+.scene--veilleuses .led, .scene--phares .led, .scene--warning .led { stroke: #f2f6ff; }
+.scene--veilleuses .faisceaux { opacity: 0.22; }
+.scene--phares .faisceaux { opacity: 1; animation: allumage 0.5s; }
+.scene--phares .ligne { opacity: 1; transition: opacity 0.3s; }
+.scene--warning .warnings { animation: warning 0.9s steps(1) infinite; }
+.scene--warning .clignotant { animation: clignotant 0.9s steps(1) infinite; }
+
+@keyframes allumage { 0% { opacity: 0; } 18% { opacity: 0.8; } 32% { opacity: 0.15; } }
+@keyframes warning { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes clignotant { 0% { stroke: #ffb03b; } 50% { stroke: #3b2a18; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene--warning .warnings { animation: none !important; }
+  .scene--warning .warnings { opacity: 1; }
+}

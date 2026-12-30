@@ -1,82 +1,41 @@
-﻿import { useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+import { FiMessageCircle, FiTrash2 } from "react-icons/fi";
 import "../styles/Message.css";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import ReplyList from "./ReplyList";
 import Button from "./ui/Button";
-import Card from "./ui/Card";
+import Plaque from "./ui/Plaque";
+import { formatDate } from "./ui/dates";
 
 const Message = ({ message, onDelete }) => {
     const [showReplies, setShowReplies] = useState(false);
-    const [showReplyForm, setShowReplyForm] = useState(false);
-    const [replyText, setReplyText] = useState("");
-    const [localReplies, setLocalReplies] = useState(message.replyList || []);
+    const [total, setTotal] = useState(message.replyList?.length || 0);
 
-    if (!message) return null;
-
-    const { _id, title, content, date, user, userLogin } = message;
-
-    const handleSendReply = async () => {
-        if (!replyText.trim()) {
-            console.warn("[REPLY] Tentative d'envoi vide ignoree.");
-            return;
-        }
-
-        console.log("[REPLY] Envoi de la reponse au message :", _id);
-        console.log("[REPLY] Contenu :", replyText);
-
-        try {
-            const res = await axios.post(`http://localhost:3000/api/messages/${_id}/reply`, {
-                content: replyText
-            }, { withCredentials: true });
-
-            console.log("[REPLY] Reponse ajoutee avec succes :", res.data);
-
-            setLocalReplies([res.data, ...localReplies]);
-            setReplyText("");
-            setShowReplyForm(false);
-        } catch (err) {
-            console.error("[REPLY] Erreur lors de l'envoi de la reponse :", err.response?.data || err.message);
-            console.error("Erreur lors de la reponse :", err);
-        }
-    };
+    const { _id, title, content, date, userLogin } = message;
 
     return (
-        <Card className="message-card" as="article">
-            <p className="message-title"><strong>{title || "(Sans titre)"}</strong></p>
+        <article className="message-card">
+            <header>
+                <Plaque>{userLogin || "anonyme"}</Plaque>
+                <time dateTime={date}>{formatDate(date)}</time>
+            </header>
+            <h2>{title || "(Sans titre)"}</h2>
             <p className="message-content">{content || "(Pas de contenu)"}</p>
-            <p className="message-meta">
-                Publie le : {date ? new Date(date).toLocaleDateString() : "date inconnue"}
-            </p>
-            <p className="message-meta">Proprietaire : {userLogin || "anonyme"}</p>
 
-            {onDelete && (
+            {onDelete ? (
                 <Button variant="danger" size="sm" onClick={() => onDelete(_id)}>
-                    Supprimer
+                    <FiTrash2 aria-hidden="true" /> Supprimer
+                </Button>
+            ) : (
+                <Button variant="ghost" size="sm" className="reply-toggle" aria-expanded={showReplies} onClick={() => setShowReplies(!showReplies)}>
+                    <FiMessageCircle aria-hidden="true" />
+                    {total === 0 ? "Répondre" : total === 1 ? "1 réponse" : `${total} réponses`}
                 </Button>
             )}
 
-            {!onDelete && (
-                <>
-                    <Button
-                        variant="secondary"
-                        size="sm"
-                        className="reply-toggle"
-                        onClick={() => setShowReplies(!showReplies)}
-                    >
-                        {showReplies ? <FiChevronUp /> : <FiChevronDown />}
-                        <span className="reply-toggle-text">
-                            {showReplies ? "Cacher replies" : "Montrer replies"}
-                        </span>
-                    </Button>
-
-                    {showReplies && (
-                        <ReplyList messageId={_id} initialReplies={localReplies} />
-                    )}
-                </>
+            {showReplies && (
+                <ReplyList messageId={_id} initialReplies={message.replyList} onCount={setTotal} />
             )}
-
-        </Card>
+        </article>
     );
 };
 

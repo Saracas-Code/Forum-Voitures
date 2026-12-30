@@ -1,17 +1,14 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiEye, FiEyeOff } from "react-icons/fi";
 import axios from 'axios'
 
-import "../styles/forms.css"
+import AuthPage from "./AuthPage";
 import Button from "./ui/Button";
-import Card from "./ui/Card";
+import PasswordInput from "./ui/PasswordInput";
 import TextInput from "./ui/TextInput";
 
 const Login = ({ currentUser, setCurrentUser }) => {
-
-    const [showPassword, setShowPassword] = useState(false);
 
     // States pour les inputs et le message d'erreur
     const [login, setLogin] = useState("");
@@ -64,57 +61,33 @@ const Login = ({ currentUser, setCurrentUser }) => {
     }, [currentUser, navigate]);
 
 
-    const handleReset = () => {
-        setLogin("");
-        setPassword("");
-        setError("");
-    };
+    // La voiture réagit à la connexion
+    const feux = error ? "warning" : password ? "phares" : login ? "veilleuses" : "eteints";
 
     return (
-        <div className="auth-page">
-            <Card className="auth-card">
-                <h1>Ouvrir une session</h1>
-                <form className="auth-form" onSubmit={handleSubmit} onReset={handleReset}>
-                    <TextInput
-                        id="chp_login"
-                        label="Login"
-                        placeholder="Login..."
-                        value={login}
-                        onChange={(e) => setLogin(e.target.value)}
-                    />
-
-                    <TextInput
-                        id="chp_password"
-                        label="Mot de passe"
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Password..."
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        error={error}
-                        rightSlot={
-                            <button
-                                type="button"
-                                className="ui-icon-button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                title={showPassword ? "Cacher le mot de passe" : "Afficher le mot de passe"}
-                                aria-label={showPassword ? "Cacher le mot de passe" : "Afficher le mot de passe"}
-                            >
-                                {showPassword ? <FiEyeOff /> : <FiEye />}
-                            </button>
-                        }
-                    />
-
-                    <div className="form-actions">
-                        <Button type="reset" variant="secondary">Annuler</Button>
-                        <Button type="submit" variant="primary">Connexion</Button>
-                    </div>
-                </form>
-                <div className="auth-footer">
-                    <span>Vous n'avez pas une compte?</span>
-                    <Link to="/register">Enregistrement</Link>
-                </div>
-            </Card>
-        </div>
+        <AuthPage login={login} feux={feux} title="Prenez le volant">
+            <form className="auth-form" onSubmit={handleSubmit}>
+                <TextInput
+                    id="chp_login"
+                    label="Login"
+                    autoComplete="username"
+                    value={login}
+                    onChange={(e) => { setLogin(e.target.value); setError(""); }}
+                />
+                <PasswordInput
+                    id="chp_password"
+                    label="Mot de passe"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => { setPassword(e.target.value); setError(""); }}
+                    error={error}
+                />
+                <Button type="submit">Se connecter</Button>
+            </form>
+            <p className="auth-footer">
+                Pas encore de compte ? <Link to="/register">S’inscrire</Link>
+            </p>
+        </AuthPage>
     );
 };
 

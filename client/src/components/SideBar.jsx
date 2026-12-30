@@ -1,12 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import "../styles/Sidebar.css";
-import { FaUser, FaSignOutAlt, FaInfoCircle, FaClipboardList, FaUserLock, FaIdBadge, FaArrowLeft, FaUsers, FaEnvelope } from "react-icons/fa";
+import { FiMessageSquare, FiLock, FiUsers, FiUserCheck, FiUser, FiLogOut } from "react-icons/fi";
 import axios from "axios";
-import { useState, useEffect } from "react";
+import Plaque from "./ui/Plaque";
+import "../styles/Sidebar.css";
 
-function SideBar({ currentUser, setCurrentUser, setIsPrivateView, isPrivateView, showProfile, setShowProfile, showUserList, setShowUserList, showInscriptions, setShowInscriptions, pendingCount, refetchPendingCount }) {
+function SideBar({ currentUser, setCurrentUser, vue, setVue, pendingCount }) {
 
   const navigate = useNavigate();
+  const isAdmin = currentUser?.role === "admin";
 
   const handleLogout = async () => {
     console.log("[LOGOUT] Tentative de déconnexion...");
@@ -17,7 +18,6 @@ function SideBar({ currentUser, setCurrentUser, setIsPrivateView, isPrivateView,
       console.log("[LOGOUT] Déconnexion réussie. Redirection vers la page de login.");
 
       setCurrentUser(null);
-      setIsPrivateView(false);
       navigate("/login");
 
     } catch (err) {
@@ -25,101 +25,37 @@ function SideBar({ currentUser, setCurrentUser, setIsPrivateView, isPrivateView,
     }
   };
 
+  const liens = [
+    { id: "forum", texte: "Forum", Icone: FiMessageSquare },
+    { id: "membres", texte: "Membres", Icone: FiUsers },
+    ...(isAdmin ? [
+      { id: "prive", texte: "Forum privé", Icone: FiLock },
+      { id: "inscriptions", texte: "Inscriptions", Icone: FiUserCheck, total: pendingCount },
+    ] : []),
+    { id: "profil", texte: "Mon profil", Icone: FiUser },
+  ];
+
   return (
-    <div className="sidebar">
-      <ul className="menu-content">
-        {/* Login user */}
-        <li>
-          <FaUser />
-          <span className="menu-label">
-            {currentUser ? `${currentUser.login}` : "Undefined"}
-          </span>
-        </li>
+    <aside className="sidebar">
+      <Plaque size="lg">Forum Voitures</Plaque>
 
-        {/* Email user */}
-        <li className="menu-item">
-          <div className="menu-label-wrapper">
-            <FaEnvelope />
-            <span className="menu-label">Email</span>
-          </div>
-          <div className="menu-description">
-            {currentUser?.email || "Pas de email"}
-          </div>
-        </li>
+      <nav aria-label="Navigation principale">
+        {liens.map(({ id, texte, Icone, total }) => (
+          <button key={id} type="button" className="nav-link" aria-current={vue === id ? "page" : undefined} onClick={() => setVue(id)}>
+            <Icone aria-hidden="true" />
+            <span className="nav-texte">{texte}</span>
+            {total > 0 && <span className="nav-total">{total}</span>}
+          </button>
+        ))}
+      </nav>
 
-        {/* Voir d'autres profiles */}
-        {!showInscriptions && (
-          <li onClick={() => {
-            if (showUserList) {
-              setShowUserList(false);
-            } else {
-              setShowUserList(true);
-            }
-            setShowProfile(false);
-            setIsPrivateView(false);
-          }}>
-            {showUserList ? <FaArrowLeft /> : <FaUsers />}
-            <span className="menu-label">
-              {showUserList ? "Retour au forum" : "Découvrir personnes"}
-            </span>
-          </li>
-        )}
-
-        {/* ADMIN OPTIONS */}
-        {currentUser?.role === "admin" && !showProfile && !showUserList && (
-          <>
-            {/* Inscriptions */}
-            <li onClick={() => {
-              setShowInscriptions(prev => !prev);
-              setShowUserList(false);
-              setShowProfile(false);
-              setIsPrivateView(false);
-            }}>
-              {showInscriptions ? <FaArrowLeft /> : <FaClipboardList />}
-              <span className="menu-label">
-                {showInscriptions ? "Retour au forum" : `Inscriptions${pendingCount > 0 ? ` (${pendingCount})` : ""}`}
-              </span>
-            </li>
-
-            {/* Forum privé / publique */}
-            {!showInscriptions && (
-              <li onClick={() => setIsPrivateView(prev => !prev)}>
-                <FaUserLock />
-                <span className="menu-label">
-                  {isPrivateView ? "Forum public" : "Forum privé"}
-                </span>
-              </li>
-            )}
-          </>
-        )}
-      </ul>
-
-      {/* Profile */}
-      <ul className="bottom-container">
-        {!showInscriptions && (
-          <li onClick={() => {
-            if (showProfile) {
-              setShowProfile(false);     // Retourner au forum
-            } else {
-              setShowProfile(true);
-            }
-            setShowUserList(false);
-            setIsPrivateView(false);
-          }}>
-            {showProfile ? <FaArrowLeft /> : <FaIdBadge />}
-            <span className="menu-label">
-              {showProfile ? "Retour au forum" : "Voir profil"}
-            </span>
-          </li>
-        )}
-
-        {/* Logout */}
-        <li onClick={handleLogout}>
-          <FaSignOutAlt />
-          <span className="menu-label">Déconnexion</span>
-        </li>
-      </ul>
-    </div>
+      <div className="sidebar-user">
+        <Plaque>{currentUser?.login}</Plaque>
+        <button type="button" className="ui-icon-button" onClick={handleLogout} title="Se déconnecter" aria-label="Se déconnecter">
+          <FiLogOut />
+        </button>
+      </div>
+    </aside>
   );
 }
 

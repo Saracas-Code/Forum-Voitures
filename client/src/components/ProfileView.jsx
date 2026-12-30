@@ -1,5 +1,7 @@
 import "../styles/ProfileList.css";
 import axios from "axios";
+import Button from "./ui/Button";
+import Plaque from "./ui/Plaque";
 
 const ProfileView = ({ user, currentUser, onRoleChange, onReject, onValidate, isInscription = false }) => {
 
@@ -40,7 +42,6 @@ const ProfileView = ({ user, currentUser, onRoleChange, onReject, onValidate, is
 
         try {
             await onValidate(user._id);
-            alert(`${user.login} a été accepté avec succès dans le forum !`);
         } catch (err) {
             console.error(`[PROFILE VIEW] Erreur lors de la validation de ${user.login} :`, err.response?.data || err.message);
             alert(`Erreur lors de l'acceptation de ${user.login}`);
@@ -54,41 +55,37 @@ const ProfileView = ({ user, currentUser, onRoleChange, onReject, onValidate, is
             console.error(`[PROFILE VIEW] Erreur lors de la validation : ${currentUser.login} n'est pas un admin`)
         }
 
-        if (window.confirm(`Êtes-vous sûr de vouloir supprimer ${user.login} ?`)) {
+        if (window.confirm(`Êtes-vous sûr de vouloir refuser l'inscription de ${user.login} ?`)) {
             console.log(`[PROFILE VIEW] Rejet de l'utilisateur : ${user.login}`);
             onReject(user._id);
         }
     };
 
     return (
-        <div className="profile-card">
-            <div className="avatar">👤</div>
-            <div className="info">
-                <p><strong>{user.prenom} {user.nom}</strong></p>
-                <p>{user.login}</p>
-                <p className="email">{user.email}</p>
-                <p className="role">{user.role}</p>
-                <br />
-                <p className="description"><strong>Description :</strong> {user.description}</p>
+        <li className="profile-card">
+            <Plaque size="md">{user.login}</Plaque>
+            <h2>
+                {user.prenom} {user.nom}
+                {user.role === "admin" && <span className="role">Admin</span>}
+            </h2>
+            <p className="email">{user.email}</p>
+            {user.description && <p className="description">{user.description}</p>}
 
-                {isInscription ? (
+            {isInscription ? (
+                <div className="admin-actions">
+                    <Button size="sm" onClick={handleValidate}>Accepter</Button>
+                    <Button size="sm" variant="ghost" onClick={handleReject}>Refuser</Button>
+                </div>
+            ) : (
+                canToggleAdmin && (
                     <div className="admin-actions">
-                        <button className="reject-btn admin-btn" onClick={handleReject}>
-                            Rejeter user
-                        </button>
-                        <button className="toggle-admin-btn admin-btn" onClick={handleValidate}>
-                            Valider user
-                        </button>
-                    </div>
-                ) : (
-                    canToggleAdmin && (
-                        <button className="toggle-admin-btn admin-btn" onClick={handleToggleAdmin}>
+                        <Button size="sm" variant="secondary" onClick={handleToggleAdmin}>
                             {user.role === "admin" ? "Retirer rôle admin" : "Faire admin"}
-                        </button>
-                    )
-                )}
-            </div>
-        </div>
+                        </Button>
+                    </div>
+                )
+            )}
+        </li>
     );
 };
 

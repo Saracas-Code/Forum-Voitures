@@ -1,22 +1,18 @@
-﻿// components/MessageList.jsx
 import Message from "./Message";
 import "../styles/MessageList.css";
-import Card from "./ui/Card";
 
-const MessageList = ({ messages }) => {
+const MessageList = ({ messages, filtre }) => {
+
+    if (messages.length === 0) {
+        return <p className="no-content">{filtre ? "Aucun message ne correspond à votre recherche." : "Aucun message pour l’instant. Lancez la discussion !"}</p>;
+    }
 
     return (
-        <Card as="section" className="message-list">
-            <h2 className="section-title">Derniers messages</h2>
-
-            {messages.length === 0 ? (
-                <p className="no-content">Aucun message a afficher.</p>
-            ) : (
-                messages.map((msg) => (
-                    <Message key={msg._id} message={msg} />
-                ))
-            )}
-        </Card>
+        <div className="message-list">
+            {messages.map((msg) => (
+                <Message key={msg._id} message={msg} />
+            ))}
+        </div>
     );
 };
 

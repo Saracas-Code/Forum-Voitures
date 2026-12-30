@@ -1,50 +1,10 @@
-﻿
-.page-layout {
-    display: flex;
-    gap: 24px;
-    min-height: 100vh;
-}
+.page-layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.main-section { width: 100%; max-width: 960px; margin: 0 auto; padding: 40px 40px 80px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; margin-bottom: 28px; }
+.page-header h1 { flex: none; }
 
-.main-section {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-left: 96px;
-    padding-right: 24px;
-}
-
-/****** HEADER AVEC SES CHAMPS ******/
-header {
-    background-color: var(--background-color);  
-    height: 20%;
-    display:flex;
-    flex-direction: row
-}
-
-/*Logo*/
-#logo {
-    background-color: var(--background-color);  
-    align-self: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 20%;         /* Cambia segun necesites */
-    height: 250px;      /* O un valor fijo */
-}
-
-
-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding-left: 10%;
-    border-radius: 100%;
-}
-
-
-/****** MAIN AVEC SES CHAMPS ******/
-main {
-    display: flex;  /* Establece Flexbox para organizar los elementos en una fila */
-    height: 100%;
+@media (max-width: 860px) {
+  .page-layout { grid-template-columns: minmax(0, 1fr); }
+  .main-section { padding: 24px 16px 100px; }
+  .page-header { flex-wrap: wrap; margin-bottom: 20px; }
 }

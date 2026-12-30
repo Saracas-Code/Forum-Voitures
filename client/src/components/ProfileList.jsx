@@ -2,9 +2,8 @@ import ProfileView from "./ProfileView";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const ProfileList = ({ currentUser, setShowProfile, setShowUserList }) => {
+const ProfileList = ({ currentUser }) => {
     const [users, setUsers] = useState([]);
-    const [roleChange, setRoleChange] = useState(false)
 
     useEffect(() => {
         console.log("[PROFILE LIST] Chargement des utilisateurs validés...");
@@ -29,18 +28,14 @@ const ProfileList = ({ currentUser, setShowProfile, setShowUserList }) => {
         );
     };
 
-
     return (
-        <div className="profile-list-container">
-            <h2>Découvrir les membres</h2>
-                <div className="profile-cards">
-                    {users
-                    .filter(u => u.login !== currentUser.login)
-                    .map(user => (
-                        <ProfileView key={user.login} user={user} currentUser={currentUser} onRoleChange={handleRoleChange} />
-                    ))}
-                </div>
-        </div>
+        <ul className="profile-cards">
+            {users
+                .filter(u => u.login !== currentUser.login)
+                .map(user => (
+                    <ProfileView key={user.login} user={user} currentUser={currentUser} onRoleChange={handleRoleChange} />
+                ))}
+        </ul>
     );
 };
 

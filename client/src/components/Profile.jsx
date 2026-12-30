@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { FaArrowLeft } from "react-icons/fa";
 import "../styles/Profile.css";
 import UserInfo from "./UserInfo";
 import UserActivity from "./UserActivity";
 
-const Profile = ({ setShowProfile }) => {
+const Profile = () => {
 
     const [editMode, setEditMode] = useState(false);
     const [originalData, setOriginalData] = useState(null);
@@ -127,7 +126,6 @@ const Profile = ({ setShowProfile }) => {
                 handleCancel={handleCancel}
             />
             <UserActivity
-                prenom={userData.prenom}
                 userMessages={userMessages}
                 userReplies={userReplies}
                 handleDeleteMessage={handleDeleteMessage}

@@ -1,14 +1,13 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import axios from "axios";
+import { FiSend } from "react-icons/fi";
 import Reply from "./Reply";
 import "../styles/ReplyList.css";
 import Button from "./ui/Button";
-import TextInput from "./ui/TextInput";
 
-const ReplyList = ({ messageId, initialReplies }) => {
+const ReplyList = ({ messageId, initialReplies, onCount }) => {
     const [replies, setReplies] = useState(initialReplies || []);
     const [replyText, setReplyText] = useState("");
-    const [showReplyForm, setShowReplyForm] = useState(false);
 
     const handleSendReply = async () => {
 
@@ -29,44 +28,29 @@ const ReplyList = ({ messageId, initialReplies }) => {
 
             setReplies([res.data, ...replies]);
             setReplyText("");
-            setShowReplyForm(false);
+            onCount?.(replies.length + 1);
         } catch (err) {
             console.error("[REPLY] Erreur lors de l'envoi de la reponse :", err.response?.data || err.message);
         }
     };
 
-
     return (
         <div className="replies">
-            {replies.length > 0 ? (
-                replies.map((reply, index) => (
-                    <Reply key={index} reply={reply} />
-                ))
-            ) : (
-                <p className="no-replies">Aucune reponse pour ce message.</p>
-            )}
+            {replies.map((reply) => (
+                <Reply key={reply._id} reply={reply} />
+            ))}
 
-            {!showReplyForm ? (
-                <Button variant="secondary" size="sm" onClick={() => setShowReplyForm(true)}>
-                    Repondre
-                </Button>
-            ) : (
-                <div className="reply-form">
-                    <TextInput
-                        id={`reply_${messageId}`}
-                        label="Votre reponse"
-                        value={replyText}
-                        onChange={(e) => setReplyText(e.target.value)}
-                        placeholder="Ecrivez votre reponse ici..."
-                    />
-                    <div className="reply-form-buttons">
-                        <Button size="sm" onClick={handleSendReply}>Envoyer</Button>
-                        <Button variant="secondary" size="sm" onClick={() => setShowReplyForm(false)}>
-                            Annuler
-                        </Button>
-                    </div>
-                </div>
-            )}
+            <form className="reply-form" onSubmit={(e) => { e.preventDefault(); handleSendReply(); }}>
+                <input
+                    id={`reply_${messageId}`}
+                    aria-label="Votre réponse"
+                    className="ui-input"
+                    value={replyText}
+                    onChange={(e) => setReplyText(e.target.value)}
+                    placeholder="Votre réponse"
+                />
+                <Button type="submit" aria-label="Envoyer" title="Envoyer" disabled={!replyText.trim()}><FiSend /></Button>
+            </form>
         </div>
     );
 };

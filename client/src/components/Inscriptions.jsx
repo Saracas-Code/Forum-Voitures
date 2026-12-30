@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 const Inscriptions = ({ currentUser, refetchPendingCount  }) => {
-    const [users, setUsers] = useState([]);
+    const [users, setUsers] = useState(null);
 
     useEffect(() => {
         console.log("[INSCRIPTIONS] Chargement des utilisateurs non validés...");
@@ -16,12 +16,6 @@ const Inscriptions = ({ currentUser, refetchPendingCount  }) => {
             })
             .catch(err => console.error("[INSCRIPTIONS] Erreur lors du chargement des inscriptions:", err));
     }, []);
-
-    const handleRoleChange = (userId, newRole) => {
-        setUsers(prevUsers =>
-            prevUsers.filter(u => u._id !== userId) // desaparece de la lista tras valider
-        );
-    };
 
     const handleValidate = async (userId) => {
         try {
@@ -58,22 +52,21 @@ const Inscriptions = ({ currentUser, refetchPendingCount  }) => {
         }
     };
 
+    if (users?.length === 0) return <p className="no-content">Aucune demande en attente.</p>;
+
     return (
-        <div className="profile-list-container">
-            <h2>Inscriptions en attente</h2>
-            <div className="profile-cards">
-                {users.map(user => (
-                    <ProfileView
-                        key={user.login}
-                        user={user}
-                        currentUser={currentUser}
-                        onReject={handleReject} // nuevo callback
-                        onValidate={handleValidate}
-                        isInscription={true}    // señalamos que es modo "inscription"
-                    />
-                ))}
-            </div>
-        </div>
+        <ul className="profile-cards">
+            {users?.map(user => (
+                <ProfileView
+                    key={user.login}
+                    user={user}
+                    currentUser={currentUser}
+                    onReject={handleReject} // nuevo callback
+                    onValidate={handleValidate}
+                    isInscription={true}    // señalamos que es modo "inscription"
+                />
+            ))}
+        </ul>
     );
 };
 

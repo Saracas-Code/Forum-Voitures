@@ -1,19 +1,26 @@
+import { FiTrash2 } from "react-icons/fi";
 import "../styles/Reply.css";
+import Button from "./ui/Button";
+import Plaque from "./ui/Plaque";
+import { formatDate } from "./ui/dates";
 
 const Reply = ({ reply, onDelete }) => {
     if (!reply) return null;
 
     return (
         <div className="reply">
-        <p>{reply.content || "(Pas de contenu)"}</p>
-        <p className="reply-info">
+            <header>
+                <Plaque>{reply.userLogin || "inconnu"}</Plaque>
+                <time dateTime={reply.date}>{formatDate(reply.date)}</time>
+            </header>
+            {onDelete && <p className="reply-info">En réponse à « {reply.messageTitle} »</p>}
+            <p>{reply.content || "(Pas de contenu)"}</p>
 
-            Par {reply.userLogin || "inconnu"} le {reply.date ? new Date(reply.date).toLocaleDateString() : "date inconnue"}
-        </p>
-
-        {onDelete && (
-            <button className="delete-btn" onClick={() => onDelete(reply.messageId, reply._id)}>🗑 Supprimer</button>
-        )}
+            {onDelete && (
+                <Button variant="danger" size="sm" onClick={() => onDelete(reply.messageId, reply._id)}>
+                    <FiTrash2 aria-hidden="true" /> Supprimer
+                </Button>
+            )}
         </div>
     );
 };

@@ -1,7 +1,9 @@
 
 # Forum - Projet Final
 
-Ce projet est une application web de type forum développée dans le cadre du cours **Technologie du Web**.
+Ce projet est une application web de type forum développée dans le cadre du cours **Technologie du Web** (Sorbonne Université, mai 2025).
+
+Projet réalisé en binôme : nous avons développé ensemble toute la solution, de l'interface à la base de données.
 
 ## Structure du projet
 
@@ -47,6 +49,7 @@ npm install
 - **axios** (pour faire les requêtes au serveur)
 - **vite** (pour le démarrage du projet React)
 - **react-icons** (pour voir quelques icons graphiques du projet)
+- **@fontsource-variable/overpass** (la police du site)
 
 Assurez-vous que **axios** et **react-icons** sont installés, sinon exécutez cettes commandes pour les ajouter :
 

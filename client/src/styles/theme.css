@@ -1,128 +1,60 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+@import "@fontsource-variable/overpass/wght.css";
 
+/* Overpass dessine les panneaux routiers ; le bleu est celui des plaques d'immatriculation. */
 :root {
-  --color-primary: #006d77;
-  --color-primary-hover: #004f65;
-  --color-secondary: #004f65;
-  --color-background: #f6f8f9;
+  color-scheme: light;
+  --color-background: #eceef1;
   --color-surface: #ffffff;
-  --color-text: #1f2933;
-  --color-muted-text: #5f6b7a;
-  --color-border: #d1d5db;
-  --color-danger: #b42318;
+  --color-sunken: #f4f5f7;
+  --color-text: #14171b;
+  --color-muted-text: #59616c;
+  --color-border: #d9dde3;
+  --color-primary: #0a3cc2;
+  --color-primary-hover: #072c92;
   --color-on-primary: #ffffff;
+  --color-danger: #c4162a;
+  --asphalte: #101317;
 
-  --font-family: "Manrope", "Segoe UI", sans-serif;
-  --font-size-h1: 32px;
-  --font-size-h2: 24px;
-  --font-size-h3: 20px;
-  --font-size-body: 16px;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --shadow-sm: 0 8px 20px rgba(15, 23, 42, 0.08);
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-7: 28px;
-  --space-8: 32px;
-
-  --focus-ring: 0 0 0 3px rgba(0, 109, 119, 0.18);
-
-  /* Backward compatible aliases */
-  --primary-color: var(--color-primary);
-  --secondary-color: var(--color-secondary);
-  --background-color: var(--color-background);
-  --form-background: var(--color-surface);
-  --details: var(--color-border);
-  --clair-text: var(--color-on-primary);
-  --shadows: rgba(0, 0, 0, 0.1);
-  --text-color: var(--color-text);
-
-  --message-background: var(--color-surface);
-  --reply-background: #f4f6f8;
-  --title-msg: var(--color-text);
-  --content-msg: var(--color-text);
-  --minor-content-msg: var(--color-muted-text);
-  --no-replies: #9ca3af;
+  --font-family: "Overpass Variable", "Segoe UI", sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-primary) 32%, transparent);
 }
 
+/* Le forum privé, de nuit */
 :root.dark-mode {
-  --color-background: #a7bfdc;
-  --color-surface: #f1f5f9;
-  --color-text: #1f2a44;
-  --color-muted-text: #4b5563;
-  --color-border: #6b7280;
-  --color-primary: #102044;
-  --color-primary-hover: #3c4a63;
-  --color-secondary: #3c4a63;
-  --color-on-primary: #f8fafc;
-
-  --message-background: #d6e1f0;
-  --reply-background: #c8d8eb;
-  --no-replies: #5d7e98;
-  --shadows: rgba(0, 0, 0, 0.18);
+  color-scheme: dark;
+  --color-background: #0b0d10;
+  --color-surface: #16191e;
+  --color-sunken: #0f1216;
+  --color-text: #f1f3f6;
+  --color-muted-text: #a0a9b6;
+  --color-border: #2a2f37;
+  --color-primary: #86a8ff;
+  --color-primary-hover: #a9c1ff;
+  --color-on-primary: #0b0d10;
+  --color-danger: #ff7180;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  overflow-y: scroll;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
 
 body {
-  font-family: var(--font-family);
-  font-size: var(--font-size-body);
-  line-height: 1.5;
+  font: 400 17px/1.5 var(--font-family);
   color: var(--color-text);
   background-color: var(--color-background);
+  transition: background-color 0.35s;
 }
 
-h1 {
-  font-size: var(--font-size-h1);
-}
+h1, h2 { line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; text-wrap: balance; }
+h1 { font-size: 38px; }
+h2 { font-size: 23px; }
+ul { list-style: none; }
 
-h2 {
-  font-size: var(--font-size-h2);
-}
+a { color: var(--color-primary); font-weight: 700; text-underline-offset: 0.2em; }
+a:hover { color: var(--color-primary-hover); }
 
-h3 {
-  font-size: var(--font-size-h3);
-}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
 
-h1,
-h2,
-h3 {
-  text-shadow: none;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
-}
-
-a {
-  color: var(--color-primary);
-  text-decoration: none;
-  font-weight: var(--font-weight-semibold);
-  transition: color 0.2s ease;
-}
-
-a:hover {
-  color: var(--color-primary-hover);
-}
-
-button,
-input,
-textarea {
-  font-family: inherit;
-}
+.no-content { padding: 40px 0; color: var(--color-muted-text); }

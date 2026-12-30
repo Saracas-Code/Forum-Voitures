@@ -1,25 +1,24 @@
 import Message from "./Message";
 import Reply from "./Reply";
 
-const UserActivity = ({ prenom, userMessages, userReplies, handleDeleteMessage, handleDeleteReply }) => (
-    
+const UserActivity = ({ userMessages, userReplies, handleDeleteMessage, handleDeleteReply }) => (
     <div className="user-messages">
-        <h3>Messages de {prenom}</h3>
+        <h2>Mes messages</h2>
         {userMessages.length > 0 ? (
-        userMessages.map((msg) => (
-            <Message key={msg._id} message={msg} onDelete={handleDeleteMessage} />
-        ))
+            userMessages.map((msg) => (
+                <Message key={msg._id} message={msg} onDelete={handleDeleteMessage} />
+            ))
         ) : (
-        <p className="no-content">Aucun message</p>
+            <p className="no-content">Vous n’avez rien publié pour l’instant.</p>
         )}
 
-        <h3>Réponses de {prenom}</h3>
+        <h2>Mes réponses</h2>
         {userReplies.length > 0 ? (
-        userReplies.map((rep) => (
-            <Reply key={rep._id} reply={rep} onDelete={handleDeleteReply} />
-        ))
+            userReplies.map((rep) => (
+                <Reply key={rep._id} reply={rep} onDelete={handleDeleteReply} />
+            ))
         ) : (
-        <p className="no-content">Aucune reply</p>
+            <p className="no-content">Vous n’avez répondu à personne pour l’instant.</p>
         )}
     </div>
 );

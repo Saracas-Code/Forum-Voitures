@@ -1,50 +1,52 @@
+import Button from "./ui/Button";
+import Plaque from "./ui/Plaque";
+import TextInput from "./ui/TextInput";
+
+const LABELS = { prenom: "Prénom", nom: "Nom", description: "Description" };
+
 const UserInfo = ({ userData, editMode, setEditMode, handleSave, handleCancel, setUserData, setOriginalData }) => {
+
+    const editer = () => {
+        setOriginalData(userData);
+        setEditMode(true);
+    };
+
     return (
-        
-        <div className="user-info">
-        <div className="avatar-section">
-            <div className="avatar-placeholder">👤</div>
-            <div className="credentials">
-            <p><strong>Login :</strong> {userData.login}</p>
-            <p><strong>Email :</strong> {userData.email}</p>
-            </div>
-        </div>
+        <section className="user-info">
+            <Plaque size="xl">{userData.login}</Plaque>
 
-        {["prenom", "nom", "description"].map((field) => (
-            <div key={field} className="field">
-            <label>{field.charAt(0).toUpperCase() + field.slice(1)}</label>
             {editMode ? (
-                field === "description" ? (
-                <textarea value={userData[field]} onChange={(e) => setUserData({ ...userData, [field]: e.target.value })} />
-                ) : (
-                <input value={userData[field]} onChange={(e) => setUserData({ ...userData, [field]: e.target.value })} />
-                )
+                <form onSubmit={(e) => { e.preventDefault(); handleSave(); }}>
+                    {Object.entries(LABELS).map(([field, label]) => (
+                        <TextInput
+                            key={field}
+                            id={`profil_${field}`}
+                            label={label}
+                            multiline={field === "description"}
+                            required
+                            value={userData[field] || ""}
+                            onChange={(e) => setUserData({ ...userData, [field]: e.target.value })}
+                        />
+                    ))}
+                    <div className="admin-actions">
+                        <Button type="submit" size="sm">Enregistrer</Button>
+                        <Button type="button" variant="ghost" size="sm" onClick={handleCancel}>Annuler</Button>
+                    </div>
+                </form>
             ) : (
-                <p>{userData[field]}</p>
+                <>
+                    <h2>
+                        {userData.prenom} {userData.nom}
+                        {userData.role === "admin" && <span className="role">Admin</span>}
+                    </h2>
+                    <p className="email">{userData.email}</p>
+                    {userData.description && <p className="description">{userData.description}</p>}
+                    <div className="admin-actions">
+                        <Button variant="secondary" size="sm" onClick={editer}>Modifier</Button>
+                    </div>
+                </>
             )}
-            </div>
-        ))}
-
-        <div className="field">
-            <label>Rôle</label>
-            <p>{userData.role}</p>
-        </div>
-
-        <div className="button-group">
-            {!editMode && (
-            <button onClick={() => {
-                setOriginalData(userData);
-                setEditMode(true);
-            }}>Éditer</button>
-            )}
-            {editMode && (
-            <>
-                <button className="save-btn" onClick={handleSave}>Garder</button>
-                <button className="cancel-btn" onClick={handleCancel}>Annuler</button>
-            </>
-            )}
-        </div>
-        </div>
+        </section>
     );
 };
 

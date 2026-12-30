@@ -74,14 +74,14 @@ const Enregistrement = () => {
     if (success) {
         return (
             <AuthPage login={login} feux={feux} title="C’est envoyé">
-                <p className="auth-message" role="status">Un administrateur doit valider votre compte avant votre première connexion.</p>
+                <p className="auth-message" role="status">Un administrateur doit accepter votre invitation. Patience, shur.</p>
                 <Link className="ui-button ui-button--primary ui-button--md" to="/login">Retour à la connexion</Link>
             </AuthPage>
         );
     }
 
     return (
-        <AuthPage login={login} feux={feux} title="Rejoignez le forum">
+        <AuthPage login={login} feux={feux} title="Votre invitation, shur">
             <form className="auth-form auth-form--two" onSubmit={handleSubmit} onChange={() => setError("")}>
                 <TextInput id="chp_prenom" label="Prénom" autoComplete="given-name" value={prenom} onChange={(e) => setPrenom(e.target.value)} />
                 <TextInput id="chp_nom" label="Nom" autoComplete="family-name" value={nom} onChange={(e) => setNom(e.target.value)} />
@@ -90,7 +90,7 @@ const Enregistrement = () => {
                 <PasswordInput id="chp_password" label="Mot de passe" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <PasswordInput id="chp_retapez" label="Confirmation" autoComplete="new-password" value={retapez} onChange={(e) => setRetapez(e.target.value)} />
                 {error && <p className="ui-error form-span-full" role="alert">{error}</p>}
-                <Button type="submit" className="form-span-full">S’inscrire</Button>
+                <Button type="submit" className="form-span-full">Demander une invitation</Button>
             </form>
             <p className="auth-footer">
                 Déjà un compte ? <Link to="/login">Se connecter</Link>

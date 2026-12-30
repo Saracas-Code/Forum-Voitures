@@ -83,7 +83,7 @@ const Forum = ({ isPrivateView, filters  }) => {
           />
           <textarea
             aria-label="Message"
-            placeholder="Racontez, demandez, conseillez..."
+            placeholder="Avec ou sans rapport avec les voitures"
             rows={3}
             value={newContent}
             maxLength={1000}
@@ -97,7 +97,7 @@ const Forum = ({ isPrivateView, filters  }) => {
         </form>
       ) : (
         <button type="button" className="composer composer--ferme" onClick={() => setOuvert(true)}>
-          <span>Quoi de neuf sous le capot ?</span>
+          <span>Raconte-nous tout, shur</span>
           <FiEdit3 aria-hidden="true" />
         </button>
       )}

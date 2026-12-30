@@ -85,7 +85,7 @@ const Login = ({ currentUser, setCurrentUser }) => {
                 <Button type="submit">Se connecter</Button>
             </form>
             <p className="auth-footer">
-                Pas encore de compte ? <Link to="/register">S’inscrire</Link>
+                Pas encore de compte ? <Link to="/register">Demander une invitation</Link>
             </p>
         </AuthPage>
     );

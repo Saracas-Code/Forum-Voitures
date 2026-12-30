@@ -24,16 +24,17 @@
 /* Le forum privé, de nuit */
 :root.dark-mode {
   color-scheme: dark;
-  --color-background: #0b0d10;
-  --color-surface: #16191e;
-  --color-sunken: #0f1216;
-  --color-text: #f1f3f6;
-  --color-muted-text: #a0a9b6;
-  --color-border: #2a2f37;
-  --color-primary: #86a8ff;
-  --color-primary-hover: #a9c1ff;
+  --color-background: #20262f;
+  --color-surface: #2e3641;
+  --color-sunken: #262d37;
+  --color-text: #f5f7f9;
+  --color-muted-text: #b9c2ce;
+  --color-border: #465060;
+  --asphalte: #171c23;
+  --color-primary: #9db8ff;
+  --color-primary-hover: #bccfff;
   --color-on-primary: #0b0d10;
-  --color-danger: #ff7180;
+  --color-danger: #ff98a3;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }

@@ -30,7 +30,7 @@ function SideBar({ currentUser, setCurrentUser, vue, setVue, pendingCount }) {
     { id: "membres", texte: "Membres", Icone: FiUsers },
     ...(isAdmin ? [
       { id: "prive", texte: "Forum privé", Icone: FiLock },
-      { id: "inscriptions", texte: "Inscriptions", Icone: FiUserCheck, total: pendingCount },
+      { id: "inscriptions", texte: "Invitations", Icone: FiUserCheck, total: pendingCount },
     ] : []),
     { id: "profil", texte: "Mon profil", Icone: FiUser },
   ];

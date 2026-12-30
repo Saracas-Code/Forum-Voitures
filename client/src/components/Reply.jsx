@@ -4,7 +4,7 @@ import Button from "./ui/Button";
 import Plaque from "./ui/Plaque";
 import { formatDate } from "./ui/dates";
 
-const Reply = ({ reply, onDelete }) => {
+const Reply = ({ reply, onDelete, pole }) => {
     if (!reply) return null;
 
     return (
@@ -12,6 +12,7 @@ const Reply = ({ reply, onDelete }) => {
             <header>
                 <Plaque>{reply.userLogin || "inconnu"}</Plaque>
                 <time dateTime={reply.date}>{formatDate(reply.date)}</time>
+                {pole && <span className="pole">Pole</span>}
             </header>
             {onDelete && <p className="reply-info">En réponse à « {reply.messageTitle} »</p>}
             <p>{reply.content || "(Pas de contenu)"}</p>

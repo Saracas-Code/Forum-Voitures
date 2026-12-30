@@ -55,7 +55,7 @@ const ProfileView = ({ user, currentUser, onRoleChange, onReject, onValidate, is
             console.error(`[PROFILE VIEW] Erreur lors de la validation : ${currentUser.login} n'est pas un admin`)
         }
 
-        if (window.confirm(`Êtes-vous sûr de vouloir refuser l'inscription de ${user.login} ?`)) {
+        if (window.confirm(`Êtes-vous sûr de vouloir refuser l'invitation de ${user.login} ?`)) {
             console.log(`[PROFILE VIEW] Rejet de l'utilisateur : ${user.login}`);
             onReject(user._id);
         }

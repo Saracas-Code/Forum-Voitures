@@ -5,6 +5,7 @@
 .auth-form > .ui-button { margin-top: 8px; }
 .auth-form--two { grid-template-columns: 1fr 1fr; }
 .form-span-full { grid-column: 1 / -1; }
+.auth-devise { margin-top: 12px; color: var(--color-muted-text); }
 .auth-footer { color: var(--color-muted-text); }
 
 @media (max-width: 860px) {

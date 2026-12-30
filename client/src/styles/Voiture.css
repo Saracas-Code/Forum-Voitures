@@ -1,7 +1,7 @@
-.scene { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, #29303b, #0f1216 62%, #090b0d); }
+.scene { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, #4a5566, #232932 62%, #1a1f26); }
 .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .scene text { font-family: var(--font-family); font-weight: 800; letter-spacing: 0.06em; fill: #101317; }
-.scene .route { fill: #14171b; }
+.scene .route { fill: #242a32; }
 .scene .ligne { fill: #c9ced6; opacity: 0.35; }
 .scene .optique { fill: #0a0c0f; stroke: #56616f; stroke-width: 2; }
 .scene .led, .scene .clignotant { fill: none; stroke: #434c59; stroke-width: 6; stroke-linecap: round; transition: stroke 0.25s; }

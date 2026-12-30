@@ -28,7 +28,7 @@ const Message = ({ message, onDelete }) => {
             ) : (
                 <Button variant="ghost" size="sm" className="reply-toggle" aria-expanded={showReplies} onClick={() => setShowReplies(!showReplies)}>
                     <FiMessageCircle aria-hidden="true" />
-                    {total === 0 ? "Répondre" : total === 1 ? "1 réponse" : `${total} réponses`}
+                    {total === 0 ? "Faire la pole" : total === 1 ? "1 réponse" : `${total} réponses`}
                 </Button>
             )}
 

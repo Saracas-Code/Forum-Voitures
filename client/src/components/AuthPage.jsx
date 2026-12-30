@@ -8,7 +8,10 @@ const AuthPage = ({ login, feux, title, children }) => (
         <Voiture login={login} feux={feux} />
         <main className="auth-panel">
             <Plaque size="lg">Forum Voitures</Plaque>
-            <h1>{title}</h1>
+            <div>
+                <h1>{title}</h1>
+                <p className="auth-devise">Ici, on parle de tout. Parfois de voitures.</p>
+            </div>
             {children}
         </main>
     </div>

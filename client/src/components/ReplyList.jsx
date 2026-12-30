@@ -36,8 +36,9 @@ const ReplyList = ({ messageId, initialReplies, onCount }) => {
 
     return (
         <div className="replies">
-            {replies.map((reply) => (
-                <Reply key={reply._id} reply={reply} />
+            {replies.map((reply, i) => (
+                // La plus ancienne est la dernière de la liste : c'est elle qui a fait la pole
+                <Reply key={reply._id} reply={reply} pole={i === replies.length - 1} />
             ))}
 
             <form className="reply-form" onSubmit={(e) => { e.preventDefault(); handleSendReply(); }}>
@@ -47,7 +48,7 @@ const ReplyList = ({ messageId, initialReplies, onCount }) => {
                     className="ui-input"
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
-                    placeholder="Votre réponse"
+                    placeholder={replies.length ? "Votre réponse" : "Pole !"}
                 />
                 <Button type="submit" aria-label="Envoyer" title="Envoyer" disabled={!replyText.trim()}><FiSend /></Button>
             </form>

@@ -1,6 +1,8 @@
 
 # Forum - Projet Final
 
+**Forum Voitures** est une parodie, en français, du forum espagnol ForoCoches : on y parle de tout, parfois de voitures.
+
 Ce projet est une application web de type forum développée dans le cadre du cours **Technologie du Web** (Sorbonne Université, mai 2025).
 
 Projet réalisé en binôme : nous avons développé ensemble toute la solution, de l'interface à la base de données.

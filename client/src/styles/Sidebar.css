@@ -8,13 +8,14 @@
 .nav-link[aria-current] { background: #fff; color: var(--asphalte); }
 .nav-total { display: grid; place-items: center; min-width: 24px; height: 24px; margin-left: auto; padding: 3px 7px 0; border-radius: 12px; background: #0a3cc2; color: #fff; font-size: 15px; line-height: 1; font-weight: 800; }
 .sidebar-user { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-left: 4px; }
+.sidebar .auteur-initiale { background: #2a313b; color: #fff; }
 .sidebar .ui-icon-button { color: #b3bbc7; }
 .sidebar .ui-icon-button:hover { color: #fff; background: #252a32; }
 
 /* Sur mobile, la navigation passe en bas */
 @media (max-width: 860px) {
   .sidebar { position: fixed; z-index: 5; inset: auto 0 0; top: auto; flex-direction: row; gap: 0; height: auto; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
-  .sidebar > .plaque, .sidebar-user .plaque { display: none; }
+  .sidebar > .plaque, .sidebar-user .auteur { display: none; }
   .sidebar nav { flex: 1; grid-auto-flow: column; grid-auto-columns: 1fr; }
   .nav-link { position: relative; justify-content: center; padding: 0; }
   .nav-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

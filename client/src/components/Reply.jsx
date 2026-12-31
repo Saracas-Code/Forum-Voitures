@@ -1,18 +1,17 @@
 import { FiTrash2 } from "react-icons/fi";
 import "../styles/Reply.css";
 import Button from "./ui/Button";
-import Plaque from "./ui/Plaque";
+import Auteur from "./ui/Auteur";
 import { formatDate } from "./ui/dates";
 
-const Reply = ({ reply, onDelete, pole }) => {
+const Reply = ({ reply, onDelete }) => {
     if (!reply) return null;
 
     return (
         <div className="reply">
             <header>
-                <Plaque>{reply.userLogin || "inconnu"}</Plaque>
+                <Auteur login={reply.userLogin || "inconnu"} />
                 <time dateTime={reply.date}>{formatDate(reply.date)}</time>
-                {pole && <span className="pole">Pole</span>}
             </header>
             {onDelete && <p className="reply-info">En réponse à « {reply.messageTitle} »</p>}
             <p>{reply.content || "(Pas de contenu)"}</p>

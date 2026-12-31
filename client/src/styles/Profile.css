@@ -5,4 +5,4 @@
 .user-messages > h2:not(:first-child) { margin-top: 28px; }
 .user-messages .no-content { padding: 8px 0; }
 .user-messages .reply { background: var(--color-surface); padding: 20px 24px; border-radius: var(--radius-md); }
-@media (max-width: 860px) { .user-info { padding: 24px; } .plaque--xl { --h: 48px; } }
+@media (max-width: 860px) { .user-info { padding: 24px; } }

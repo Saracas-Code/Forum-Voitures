@@ -1,5 +1,5 @@
 import Button from "./ui/Button";
-import Plaque from "./ui/Plaque";
+import Auteur from "./ui/Auteur";
 import TextInput from "./ui/TextInput";
 
 const LABELS = { prenom: "Prénom", nom: "Nom", description: "Description" };
@@ -13,7 +13,7 @@ const UserInfo = ({ userData, editMode, setEditMode, handleSave, handleCancel, s
 
     return (
         <section className="user-info">
-            <Plaque size="xl">{userData.login}</Plaque>
+            <Auteur login={userData.login} size="lg" />
 
             {editMode ? (
                 <form onSubmit={(e) => { e.preventDefault(); handleSave(); }}>

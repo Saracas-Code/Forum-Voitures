@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { FiMessageSquare, FiLock, FiUsers, FiUserCheck, FiUser, FiLogOut } from "react-icons/fi";
 import axios from "axios";
+import Auteur from "./ui/Auteur";
 import Plaque from "./ui/Plaque";
 import "../styles/Sidebar.css";
 
@@ -30,7 +31,7 @@ function SideBar({ currentUser, setCurrentUser, vue, setVue, pendingCount }) {
     { id: "membres", texte: "Membres", Icone: FiUsers },
     ...(isAdmin ? [
       { id: "prive", texte: "Forum privé", Icone: FiLock },
-      { id: "inscriptions", texte: "Invitations", Icone: FiUserCheck, total: pendingCount },
+      { id: "inscriptions", texte: "Demandes", Icone: FiUserCheck, total: pendingCount },
     ] : []),
     { id: "profil", texte: "Mon profil", Icone: FiUser },
   ];
@@ -50,7 +51,7 @@ function SideBar({ currentUser, setCurrentUser, vue, setVue, pendingCount }) {
       </nav>
 
       <div className="sidebar-user">
-        <Plaque>{currentUser?.login}</Plaque>
+        <Auteur login={currentUser?.login || ""} />
         <button type="button" className="ui-icon-button" onClick={handleLogout} title="Se déconnecter" aria-label="Se déconnecter">
           <FiLogOut />
         </button>

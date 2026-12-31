@@ -31,11 +31,15 @@
 .ui-input-right { position: absolute; right: 4px; top: 4px; }
 .ui-error { color: var(--color-danger); font-weight: 700; }
 
-/* La plaque : chaque membre roule avec la sienne */
+/* La plaque : le logo du forum */
 .plaque { --h: 26px; display: inline-flex; align-items: stretch; width: fit-content; max-width: 100%; height: var(--h); overflow: hidden; border-radius: calc(var(--h) * 0.17); background: #fff; color: #101317; box-shadow: inset 0 0 0 1px rgb(16 19 23 / 0.28); font-weight: 800; line-height: 1; }
 .plaque-pays, .plaque-dept { flex: none; width: calc(var(--h) * 0.52); background: #0a3cc2; color: #fff; }
 .plaque-pays { display: grid; place-items: end center; padding-bottom: calc(var(--h) * 0.1); font-size: calc(var(--h) * 0.42); }
 .plaque-texte { align-self: center; padding: calc(var(--h) * 0.1) calc(var(--h) * 0.32) 0; font-size: calc(var(--h) * 0.62); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.plaque--md { --h: 36px; }
 .plaque--lg { --h: 34px; }
-.plaque--xl { --h: 64px; }
+
+.auteur { --a: 28px; display: inline-flex; align-items: center; gap: 10px; max-width: 100%; font-weight: 700; }
+.auteur-initiale { display: grid; place-items: center; flex: none; width: var(--a); height: var(--a); padding-top: 0.15em; border-radius: 50%; background: color-mix(in srgb, var(--color-primary) 13%, var(--color-surface)); color: var(--color-primary); font-size: calc(var(--a) * 0.5); line-height: 1; }
+.auteur-initiale, .auteur-nom::first-letter { text-transform: uppercase; }
+.auteur-nom { display: block; padding-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auteur--lg { --a: 56px; font-size: 24px; }

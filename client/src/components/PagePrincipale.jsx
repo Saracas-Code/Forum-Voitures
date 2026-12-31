@@ -13,7 +13,7 @@ const TITRES = {
     forum: "Derniers messages",
     prive: "Forum privé",
     membres: "Membres",
-    inscriptions: "Invitations",
+    inscriptions: "Demandes d’inscription",
     profil: "Mon profil",
 };
 

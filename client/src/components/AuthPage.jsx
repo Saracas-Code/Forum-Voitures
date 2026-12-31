@@ -10,7 +10,7 @@ const AuthPage = ({ login, feux, title, children }) => (
             <Plaque size="lg">Forum Voitures</Plaque>
             <div>
                 <h1>{title}</h1>
-                <p className="auth-devise">Ici, on parle de tout. Parfois de voitures.</p>
+                <p className="auth-devise">Le forum des passionnés d’automobile.</p>
             </div>
             {children}
         </main>

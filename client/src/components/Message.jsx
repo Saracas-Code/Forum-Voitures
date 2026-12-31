@@ -3,7 +3,7 @@ import { FiMessageCircle, FiTrash2 } from "react-icons/fi";
 import "../styles/Message.css";
 import ReplyList from "./ReplyList";
 import Button from "./ui/Button";
-import Plaque from "./ui/Plaque";
+import Auteur from "./ui/Auteur";
 import { formatDate } from "./ui/dates";
 
 const Message = ({ message, onDelete }) => {
@@ -15,7 +15,7 @@ const Message = ({ message, onDelete }) => {
     return (
         <article className="message-card">
             <header>
-                <Plaque>{userLogin || "anonyme"}</Plaque>
+                <Auteur login={userLogin || "anonyme"} />
                 <time dateTime={date}>{formatDate(date)}</time>
             </header>
             <h2>{title || "(Sans titre)"}</h2>
@@ -28,7 +28,7 @@ const Message = ({ message, onDelete }) => {
             ) : (
                 <Button variant="ghost" size="sm" className="reply-toggle" aria-expanded={showReplies} onClick={() => setShowReplies(!showReplies)}>
                     <FiMessageCircle aria-hidden="true" />
-                    {total === 0 ? "Faire la pole" : total === 1 ? "1 réponse" : `${total} réponses`}
+                    {total === 0 ? "Répondre" : total === 1 ? "1 réponse" : `${total} réponses`}
                 </Button>
             )}
 

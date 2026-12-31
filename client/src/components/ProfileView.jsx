@@ -1,7 +1,7 @@
 import "../styles/ProfileList.css";
 import axios from "axios";
 import Button from "./ui/Button";
-import Plaque from "./ui/Plaque";
+import Auteur from "./ui/Auteur";
 
 const ProfileView = ({ user, currentUser, onRoleChange, onReject, onValidate, isInscription = false }) => {
 
@@ -55,7 +55,7 @@ const ProfileView = ({ user, currentUser, onRoleChange, onReject, onValidate, is
             console.error(`[PROFILE VIEW] Erreur lors de la validation : ${currentUser.login} n'est pas un admin`)
         }
 
-        if (window.confirm(`Êtes-vous sûr de vouloir refuser l'invitation de ${user.login} ?`)) {
+        if (window.confirm(`Êtes-vous sûr de vouloir refuser la demande de ${user.login} ?`)) {
             console.log(`[PROFILE VIEW] Rejet de l'utilisateur : ${user.login}`);
             onReject(user._id);
         }
@@ -63,7 +63,7 @@ const ProfileView = ({ user, currentUser, onRoleChange, onReject, onValidate, is
 
     return (
         <li className="profile-card">
-            <Plaque size="md">{user.login}</Plaque>
+            <Auteur login={user.login} />
             <h2>
                 {user.prenom} {user.nom}
                 {user.role === "admin" && <span className="role">Admin</span>}

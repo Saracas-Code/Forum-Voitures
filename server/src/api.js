@@ -7,6 +7,17 @@ const { ObjectId } = require("mongodb");
 
 const router = express.Router();
 
+// Deux rôles : "member" et "admin". Le forum privé et la gestion des comptes sont réservés aux admins.
+const connecte = (req, res, next) =>
+    req.session?.user ? next() : res.status(401).json({ error: "Utilisateur non connecté." });
+
+const admin = (req, res, next) =>
+    req.session?.user?.role === "admin" ? next() : res.status(403).json({ error: "Réservé aux administrateurs." });
+
+// Un message ou une réponse ne peut être supprimé que par son auteur ou par un admin
+const peutSupprimer = (sessionUser, auteur) =>
+    sessionUser.role === "admin" || String(auteur) === String(sessionUser._id);
+
 //** TYPICAL SERVICES : Login, Logout, SignUp, isLogged (vérifier la cookie) **//
 
 // Connexion
@@ -123,6 +134,10 @@ router.get("/messages", async (req, res) => {
     const all = req.query.all === "true";
     const requestedUserId = req.query.user;
 
+    if (isPrivate && sessionUser.role !== "admin") {
+        return res.status(403).json({ error: "Réservé aux administrateurs." });
+    }
+
     console.log(`[GET MESSAGES] ${sessionUser?.login} demande des messages ${isPrivate ? "privés" : "publics"}`);
 
     try {
@@ -192,10 +207,15 @@ router.post("/messages", async (req, res) => {
 
 // DELETE /api/messages/:id
 // Effacer un message propre
-router.delete("/messages/:id", async (req, res) => {
+router.delete("/messages/:id", connecte, async (req, res) => {
     const { id } = req.params;
 
     try {
+        const cible = await getDB().collection("messages").findOne({ _id: new ObjectId(id) });
+        if (cible && !peutSupprimer(req.session.user, cible.user)) {
+            return res.status(403).json({ error: "Accès interdit." });
+        }
+
         const result = await Message.deleteById(id);
 
         if (result.deletedCount === 0) {
@@ -214,10 +234,11 @@ router.delete("/messages/:id", async (req, res) => {
 
 // GET /api/replies?userId=...
 // Retourner les replies d'un user
-router.get("/replies", async (req, res) => {
+router.get("/replies", connecte, async (req, res) => {
     const { userId } = req.query;
 
     if (!userId) return res.status(400).json({ error: "Paramètre 'userId' requis." });
+    if (userId !== String(req.session.user._id)) return res.status(403).json({ error: "Accès interdit." });
 
     try {
         const replies = await Message.findRepliesByUser(new ObjectId(userId));
@@ -231,10 +252,16 @@ router.get("/replies", async (req, res) => {
 
 // DELETE /api/messages/:messageId/reply/:replyId
 // Effacer une reply d'un message
-router.delete("/messages/:messageId/reply/:replyId", async (req, res) => {
+router.delete("/messages/:messageId/reply/:replyId", connecte, async (req, res) => {
     const { messageId, replyId } = req.params;
 
     try {
+        const cible = await getDB().collection("messages").findOne({ _id: new ObjectId(messageId) });
+        const reponse = cible?.replyList?.find((r) => String(r._id) === replyId);
+        if (reponse && !peutSupprimer(req.session.user, reponse.user)) {
+            return res.status(403).json({ error: "Accès interdit." });
+        }
+
         const result = await Message.deleteReplyById(messageId, replyId);
 
         if (result.modifiedCount === 0) {
@@ -262,6 +289,11 @@ router.post("/messages/:id/reply", async (req, res) => {
     }
 
     try {
+        const cible = await getDB().collection("messages").findOne({ _id: new ObjectId(id) });
+        if (cible?.isPrivate && sessionUser.role !== "admin") {
+            return res.status(403).json({ error: "Réservé aux administrateurs." });
+        }
+
         const reply = await Message.addReply(id, content, sessionUser._id, sessionUser.login);
 
         if (!reply) {
@@ -333,7 +365,12 @@ router.put("/users/:id", async (req, res) => {
 
 // GET /api/users?validated=true|false
 // Récupérer les utilisateurs filtrés par validation
-router.get("/users", async (req, res) => {
+router.get("/users", connecte, async (req, res) => {
+    // Les membres ne voient que les comptes validés
+    if (req.query.validated !== "true" && req.session.user.role !== "admin") {
+        return res.status(403).json({ error: "Réservé aux administrateurs." });
+    }
+
     try {
         const users = await User.findAllFiltered(req.query.validated);
         res.json(users);
@@ -416,7 +453,7 @@ router.delete("/users/:id", async (req, res) => {
 
 // GET /api/users/pending-count
 // Compter les users qui ne sont pas validés
-router.get("/users/pending-count", async (req, res) => {
+router.get("/users/pending-count", admin, async (req, res) => {
     try {
         const db = getDB();
         const count = await db.collection("users").countDocuments({ isValidated: false });

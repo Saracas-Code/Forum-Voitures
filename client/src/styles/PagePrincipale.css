@@ -8,3 +8,4 @@
   .main-section { padding: 24px 16px 100px; }
   .page-header { flex-wrap: wrap; margin-bottom: 20px; }
 }
+@media (min-width: 861px) and (max-width: 1000px) { .page-header { gap: 20px; } .page-header h1 { font-size: 33px; } }
